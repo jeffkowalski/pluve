@@ -159,6 +159,9 @@ per-valve, against its own history, robust (median + MAD modified z-score), and
 - `check_recorder_lag` — every OSPI valve run that started before pluve's most
   recent cron slot (read from `crontab -l`) must have a `valve_metrics` point. Metric *age* is not
   used: points are stamped at run time, so the newest is routinely a day old.
+  Runs shorter than `PLUVE_MIN_RUN_SECONDS` (60 s, mirroring pluve's
+  `MIN_VALVE_RUNTIME_MIN`) are exempt: pluve skips them by design, which is
+  routine in winter when the watering percentage scales runs below a minute.
 
 Constants/thresholds are at the top of the `TestPluve` class.
 
